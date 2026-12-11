@@ -1,5 +1,9 @@
 *** Responsi Framework Changelog ***
 
+= 8.8.3 - 2026/12/11 =
+* Fix - WordPress 7.2: the Responsi menu icon in the admin sidebar now lines up with its label instead of sitting too high
+* Tweak - Tested for compatibility with WordPress 7.2
+
 = 8.8.2 - 2026/07/02 =
 * This maintenance release has security hardening and hygiene improvements
 * Security - Security hardening for front-end options handling and settings save
