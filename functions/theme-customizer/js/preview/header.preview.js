@@ -98,9 +98,9 @@
         css += '}';
 
         if ($('#custom_header').length > 0) {
-            $('#custom_header').html(css);
+            $('#custom_header').text(css);
         } else {
-            $('head').append('<style id="custom_header">' + css + '</style>');
+            $('<style id="custom_header">').text(css).appendTo('head');
         }
     }
 

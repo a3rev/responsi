@@ -104,9 +104,9 @@
         css += '}';
 
         if ($('#custom_widgets').length > 0) {
-            $('#custom_widgets').html(css);
+            $('#custom_widgets').text(css);
         } else {
-            $('head').append('<style id="custom_widgets">' + css + '</style>');
+            $('<style id="custom_widgets">').text(css).appendTo('head');
         }
     }
 

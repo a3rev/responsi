@@ -63,9 +63,9 @@
         css += '}';
 
         if ($('#custom_setting_style').length > 0) {
-            $('#custom_setting_style').html(css);
+            $('#custom_setting_style').text(css);
         } else {
-            $('head').append('<style id="custom_setting_style">' + css + '</style>');
+            $('<style id="custom_setting_style">').text(css).appendTo('head');
         }
 
         $(document.body).trigger('rebuild_qty');

@@ -230,7 +230,7 @@ if (!function_exists('responsi_generate_global_fonts')) {
 
         if( is_array( $option ) && isset( $option['face']) && isset( $option['line_height']) && isset($option['style']) && isset($option['size']) && isset($option['color']) ){
 
-            $fonts .= $variableName.'-font-family:'. stripslashes( $option['face'] ).', '.$systemFonts.';';
+            $fonts .= $variableName.'-font-family:'. wp_strip_all_tags( stripslashes( $option['face'] ) ).', '.$systemFonts.';';
             $fonts .= $variableName.'-font-size:'. esc_attr( $option['size'] ).'px;';
             $fonts .= $variableName.'-font-line-height:'. esc_attr( $option['line_height'] ).'em;';
             $fonts .= $variableName.'-font-color:'. esc_attr( $option['color'] ).';';

@@ -363,17 +363,18 @@ function responsi_get_thumbnail( $args = array() ) {
     } else {
         
         $post = get_post( $id );
+        $post_content = post_password_required( $post ) ? '' : $post->post_content;
         $alt = '';
         ob_start();
         ob_end_clean();
-        $output = preg_match_all( '/<img.+src=[\'"]([^\'"]+)[\'"].*>/i', $post->post_content, $matches );
+        $output = preg_match_all( '/<img.+src=[\'"]([^\'"]+)[\'"].*>/i', $post_content, $matches );
         if ( !empty( $matches[1][0] ) ) {
             $_thumbnail_src = esc_url( $matches[1][0] );
-            $output = preg_match_all( '/<img.+alt=[\'"]([^\'"]+)[\'"].*>/i', $post->post_content, $matches );
+            $output = preg_match_all( '/<img.+alt=[\'"]([^\'"]+)[\'"].*>/i', $post_content, $matches );
             if ( !empty($matches[1][0] ) ) {
                 $alt = esc_attr( $matches[1][0] );
             }
-            $output = preg_match_all( '/<img.+class=[\'"]([^\'"]+)[\'"].*>/i', $post->post_content, $matches );
+            $output = preg_match_all( '/<img.+class=[\'"]([^\'"]+)[\'"].*>/i', $post_content, $matches );
             if ( !empty( $matches[1][0] ) ) {
                 $attr_class = str_replace( 'alignleft', "", $matches[1][0] );
                 $attr_class = str_replace( 'alignright', "", $attr_class );
@@ -415,7 +416,7 @@ function responsi_get_thumbnail( $args = array() ) {
 
         } else {
             $pattern = '/<if' . 'rame.+src=[\'"]([^\'"]+)[\'"].*>/i';
-            $output  = preg_match_all( $pattern, $post->post_content, $matches );
+            $output  = preg_match_all( $pattern, $post_content, $matches );
             if ( !empty( $matches[1][0] ) ) {
                 $_thumbnail_src = esc_url( responsi_get_video_image( esc_url( $matches[1][0] ) ) );
                 if( 'image' === $type ){
@@ -428,7 +429,7 @@ function responsi_get_thumbnail( $args = array() ) {
                 }
             }else{
                 $pattern = responsi_parse_yturl_pattern();
-                $output  = preg_match_all( $pattern, $post->post_content, $matches );
+                $output  = preg_match_all( $pattern, $post_content, $matches );
                 if ( !empty( $matches[1][0] ) ) {
                     $_thumbnail_src = "http://img.youtube.com/vi/" . urlencode($matches[1][0]) . "/0.jpg";
                     if( 'image' === $type ){
@@ -634,7 +635,7 @@ if ( !function_exists( 'responsi_pagination' ) ) {
             'total'    => $wp_query->max_num_pages,
             'current'  => $paged,
             'mid_size' => 1,
-            'add_args' => array_map( 'urlencode', $query_args ),
+            'add_args' => urlencode_deep( $query_args ),
             'prev_text' => __( '&larr; Previous', 'responsi' ),
             'next_text' => __( 'Next &rarr;', 'responsi' ),
             'prev_next' => true,
@@ -1398,9 +1399,9 @@ if (!function_exists('responsi_generate_fonts')) {
                 $option['face'] = "'" . $option['face'] . "', sans-serif";
             }
             if ( !isset($option['style']) && !isset($option['size']) && !isset($option['color']) ){
-                $fonts = 'font-family: ' . stripslashes( $option["face"] ).', '.esc_attr( $systemFonts ) . $important . ';';
+                $fonts = 'font-family: ' . wp_strip_all_tags( stripslashes( $option["face"] ) ).', '.esc_attr( $systemFonts ) . $important . ';';
             } else {
-                $fonts = 'font:' . esc_attr( $option['style'] ) . ' ' . esc_attr( $option['size'] ) . 'px/' . esc_attr( $option['line_height'] ) . 'em ' . stripslashes( $option['face'] ).', '.$systemFonts . $important . ';color:' . esc_attr( $option['color'] ) . $important . ';';
+                $fonts = 'font:' . esc_attr( $option['style'] ) . ' ' . esc_attr( $option['size'] ) . 'px/' . esc_attr( $option['line_height'] ) . 'em ' . wp_strip_all_tags( stripslashes( $option['face'] ) ).', '.$systemFonts . $important . ';color:' . esc_attr( $option['color'] ) . $important . ';';
             }
         }
 
@@ -1608,11 +1609,11 @@ if ( !function_exists( 'responsi_generate_animation' ) ) {
             $data_attr =  in_array( $options['type'] , $special_types) ? $options['type'].'In'.ucfirst($options['direction']) : $options['type'];
         }
 
-        $style_attr = 'animation-delay:'.$options['delay'].'s;animation-duration:'.$options['duration'].'s';
+        $style_attr = 'animation-delay:'.floatval( $options['delay'] ).'s;animation-duration:'.floatval( $options['duration'] ).'s';
 
         $animation_attributes = array(
             'class' => $class_attr,
-            'data'  => $data_attr,
+            'data'  => esc_attr( $data_attr ),
             'style' => $style_attr
         );
        
@@ -4330,7 +4331,7 @@ function responsi_build_dynamic_css( $preview = false ) {
         $dynamic_css = responsi_minify_css( $dynamic_css );
     }
     
-    return $dynamic_css;
+    return str_ireplace( '</style', '<\\/style', $dynamic_css );
 }
 
 //add_action( 'after_setup_theme', 'responsi_framework_upgrade', 9 );
