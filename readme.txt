@@ -69,7 +69,7 @@ Github is the place to discuss new features and possible changes to Responsi Fra
 
 ==  Changelog ==
 
-= 8.8.4 - 2026/12/21 =
+= 8.8.4 - 2026/12/22 =
 * This maintenance release has security hardening
 * Security - Tightens input checks on the Framework Custom Settings box and on Customizer values
 * Security - Escape output of tag names on post cards, animation settings, fonts, the mobile menu and the Customizer preview
