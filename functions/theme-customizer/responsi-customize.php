@@ -1365,14 +1365,32 @@ final class Customizer {
 		return true;
 	}
 
+	/**
+	 * Swap each submitted value for the one its setting's own sanitize callback returns.
+	 */
+	protected function responsi_sanitize_customized_values( $settings, $values, $is_changeset = false ) {
+		$sanitized = array();
+		if( is_array( $values ) ){
+			foreach( array_keys( $values ) as $key ){
+				$setting = $settings->get_setting( str_replace( get_stylesheet().'::', '', $key ) );
+				$value   = $setting ? $settings->post_value( $setting ) : null;
+				if( null !== $value ){
+					$sanitized[$key] = $is_changeset ? array( 'value' => $value ) : $value;
+				}
+			}
+		}
+		return $sanitized;
+	}
+
 	public function responsi_customize_save_options( $settings ) {
 		global $responsi_options;
 		$post_value = array();
 		if( isset($_POST['customized']) ){
 			$post_value = json_decode( wp_unslash( $_POST['customized'] ), true );
+			$post_value = $this->responsi_sanitize_customized_values( $settings, $post_value );
 			$post_value = apply_filters( 'responsi_customized_post_value', $post_value );
 		}else{
-			$post_value = $settings->changeset_data();
+			$post_value = $this->responsi_sanitize_customized_values( $settings, $settings->changeset_data(), true );
 			$post_value = apply_filters( 'responsi_customized_changeset_data_value', $post_value );
 		}
 

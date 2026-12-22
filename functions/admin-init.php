@@ -1027,6 +1027,12 @@ function _blank_child_customize_options( $slug = '', $_customize_options = array
 /* Global $responsi_options for theme and Addon added on Customize */
 /*-----------------------------------------------------------------------------------*/
 
+/* Post filter for previewed values that hold HTML */
+function responsi_sanitize_preview_value( $value )
+{
+    return is_string( $value ) && false !== strpos( $value, '<' ) ? wp_kses_post( $value ) : $value;
+}
+
 function responsi_options()
 {
     global $wp_customize, $responsi_options, $responsi_blog_animation;
@@ -1131,6 +1137,7 @@ function responsi_options()
                         $responsi_options_preview[ $setting_id ] = $setting_params['value'];
                     }
                 }
+                $responsi_options_preview = map_deep( $responsi_options_preview, 'responsi_sanitize_preview_value' );
                 $responsi_options_preview = apply_filters( 'responsi_customized_post_value', $responsi_options_preview );
                 if ( is_array($responsi_options) && is_array( $responsi_options_preview ) && count( $responsi_options_preview ) > 0 ) {
                     if ( is_object( $responsi_options_preview ) ){
@@ -1144,7 +1151,7 @@ function responsi_options()
 
     if ( is_customize_preview() && current_user_can( 'customize' ) && isset($_POST['customized']) ){
         $responsi_options         = apply_filters( 'responsi_options_preview_before', $responsi_options );
-        $responsi_options_preview = json_decode( wp_unslash( $_POST['customized'] ), true );
+        $responsi_options_preview = map_deep( json_decode( wp_unslash( $_POST['customized'] ), true ), 'responsi_sanitize_preview_value' );
         $responsi_options_preview = apply_filters( 'responsi_customized_post_value', $responsi_options_preview );
         if ( is_array($responsi_options) && is_array($responsi_options_preview) ) {
             if ( is_object( $responsi_options_preview ) ){

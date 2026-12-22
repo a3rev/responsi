@@ -65,9 +65,9 @@
         css += '}';
 
         if ($('#custom_footer_widgets').length > 0) {
-            $('#custom_footer_widgets').html(css);
+            $('#custom_footer_widgets').text(css);
         } else {
-            $('head').append('<style id="custom_footer_widgets">' + css + '</style>');
+            $('<style id="custom_footer_widgets">').text(css).appendTo('head');
         }
     }
 
@@ -284,9 +284,9 @@
         }
 
         if ($('#custom_footer_widget_items').length > 0) {
-            $('#custom_footer_widget_items').html(css);
+            $('#custom_footer_widget_items').text(css);
         } else {
-            $('head').append('<style id="custom_footer_widget_items">' + css + '</style>');
+            $('<style id="custom_footer_widget_items">').text(css).appendTo('head');
         }
     }
 
@@ -495,9 +495,9 @@
         css += '}';
 
         if ($('#custom_footers').length > 0) {
-            $('#custom_footers').html(css);
+            $('#custom_footers').text(css);
         } else {
-            $('head').append('<style id="custom_footers">' + css + '</style>');
+            $('<style id="custom_footers">').text(css).appendTo('head');
         }
     }
 

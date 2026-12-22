@@ -252,7 +252,7 @@ function responsi_metabox_create_fields( $metaboxes, $callback, $token = 'genera
                     <label class="responsi-metabox-name" for="' . esc_attr( $metaboxid ) . '">'.$metabox['label'].'</label>
                     <div class="responsi-range-slider">
                         <div class="ui-slide" id="'.esc_attr( $metaboxid ).'_div"></div>
-                        <input type="text" readonly="readonly" id="'.esc_attr( $metaboxid ).'" name="'.esc_attr( $metaboxname ).'" value="'.$metaboxvalue.'" class="responsi-input regular-text islide-value" '.$min.' '.$max.' '.$step.' />
+                        <input type="text" readonly="readonly" id="'.esc_attr( $metaboxid ).'" name="'.esc_attr( $metaboxname ).'" value="'.esc_attr( $metaboxvalue ).'" class="responsi-input regular-text islide-value" '.$min.' '.$max.' '.$step.' />
                     </div>';
                 $output .= '<span class="responsi-metabox-desc">' . $metabox['desc'] . ' ' . $add_counter . '</span></td>';
                 $output .= '</tr>';
@@ -531,6 +531,7 @@ function responsi_metabox_apply_posted_values( $post_id, $posted, $files = null 
 				}
 
 				if ( 'content_max_width' === $var ) {
+					$posted_value = '' === $posted_value ? '' : (string) absint( $posted_value );
 					if ( isset( $metabox['std'] ) && (string) $metabox['std'] === $posted_value ) {
 					} else {
 						if ( get_post_meta( $post_id, $var ) === '' ) {

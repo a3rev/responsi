@@ -933,7 +933,9 @@ if ( !function_exists( 'responsi_build_additional' ) ) {
         
         if( isset( $responsi_options['responsi_footer_below']) && 'true' === $responsi_options['responsi_footer_below'] ){
             $output     .= '<div id="additional-animation" class="additional-animation clearfix'.$additional_class.'"'.$additional_data . $additional_style.'>';
-            $output     .= sprintf('%1$s%3$s%2$s', $atts['before'], $atts['after'], wp_kses_post( do_shortcode(apply_filters( 'a3_lazy_load_html', wpautop(responsi_autoembed_media($responsi_options['responsi_footer_below_text'])))) ) );
+            $allowed     = wp_kses_allowed_html( 'post' );
+            $allowed['div']['a3-slider'] = true;
+            $output     .= sprintf('%1$s%3$s%2$s', $atts['before'], $atts['after'], wp_kses( do_shortcode(apply_filters( 'a3_lazy_load_html', wpautop(responsi_autoembed_media($responsi_options['responsi_footer_below_text'])))), $allowed ) );
             $output     .= '</div>';
         }
         return apply_filters( 'responsi_build_additional', $output, $atts );
@@ -1555,7 +1557,7 @@ if ( !function_exists( 'responsi_navigation' ) ) {
             if( isset($responsi_options['responsi_nav_container_mobile_text_on']) && $responsi_options['responsi_nav_container_mobile_text_on'] == 'true' ){
                 $text_navigation = $responsi_options['responsi_nav_container_mobile_text'];
             }
-            $nav_ctr = '<div class="navigation-mobile open alignment-'.$responsi_options['responsi_nav_icon_mobile_alignment'].'">'.$nav_ctr_before.'<span class="menu-text before">'. esc_html( $text_navigation ) .'</span><span class="separator nav-separator"><i class="menu-icon hamburger-icon hext-icon">'.$responsi_icons['hamburger'].'</i></span><span class="menu-text after">'. esc_html( $text_navigation ) .'</span>'.$nav_ctr_after.'</div>';
+            $nav_ctr = '<div class="navigation-mobile open alignment-'.esc_attr( $responsi_options['responsi_nav_icon_mobile_alignment'] ).'">'.$nav_ctr_before.'<span class="menu-text before">'. esc_html( $text_navigation ) .'</span><span class="separator nav-separator"><i class="menu-icon hamburger-icon hext-icon">'.$responsi_icons['hamburger'].'</i></span><span class="menu-text after">'. esc_html( $text_navigation ) .'</span>'.$nav_ctr_after.'</div>';
                 
             $nav_ctr = apply_filters( 'responsi_mobile_navigation', $nav_ctr );
             
@@ -1722,7 +1724,7 @@ if ( !function_exists( 'responsi_title' ) ) {
             the_title( '<span class="archive-title-ctn"><h1 class="title entry-title">', '</h1></span>' );
             global $post;
             ?>
-            <div class="page-description clearfix"><?php echo apply_filters( 'the_content', $post->post_content );?></div>
+            <div class="page-description clearfix"><?php echo post_password_required( $post ) ? get_the_password_form( $post ) : apply_filters( 'the_content', $post->post_content );?></div>
             <?php
         }elseif( is_singular() ){
             the_title( '<h1 class="title entry-title">', '</h1>' );

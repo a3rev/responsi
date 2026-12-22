@@ -252,7 +252,7 @@
             if (wp.customize.value('responsi_nav_container_mobile_text_on')() == 'false') {
                 $('.navigation-mobile .menu-text').html('');
             } else {
-                $('.navigation-mobile .menu-text').html(wp.customize.value('responsi_nav_container_mobile_text')());
+                $('.navigation-mobile .menu-text').text(new DOMParser().parseFromString(wp.customize.value('responsi_nav_container_mobile_text')(), 'text/html').body.textContent);
             }
 
             /* Nav Bar Mobile Text Style */
@@ -335,9 +335,9 @@
 
 
         if ($('#custom_navi_primary').length > 0) {
-            $('#custom_navi_primary').html(css);
+            $('#custom_navi_primary').text(css);
         } else {
-            $('head').append('<style id="custom_navi_primary">' + css + '</style>');
+            $('<style id="custom_navi_primary">').text(css).appendTo('head');
         }
         $(window).trigger('build-icon-arrow resize');
     }

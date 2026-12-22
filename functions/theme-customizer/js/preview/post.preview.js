@@ -103,9 +103,9 @@
         css += '#comments .comment.thread-even {' + _cFn.renderBG('responsi_post_comments_bg') + '}';
 
         if ($('#custom_post_style').length > 0) {
-            $('#custom_post_style').html(css);
+            $('#custom_post_style').text(css);
         } else {
-            $('head').append('<style id="custom_post_style">' + css + '</style>');
+            $('<style id="custom_post_style">').text(css).appendTo('head');
         }
     }
 

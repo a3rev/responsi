@@ -42,7 +42,7 @@
             var responsi_showmore_text = wp.customize.value('responsi_showmore_text')();
             var responsi_scroll_font_text_alignment = wp.customize.value('responsi_scroll_font_text_alignment')();
             if (responsi_showmore_text == '') responsi_showmore_text = 'Show more';
-            $('.pagination-btn a.showmore').html(responsi_showmore_text);
+            $('.pagination-btn a.showmore').text(new DOMParser().parseFromString(responsi_showmore_text, 'text/html').body.textContent);
             css += '.pagination-ctrl,.nav-entries{';
             css += _cFn.renderTypo('responsi_scroll_font', true);
             css += 'text-align: ' + responsi_scroll_font_text_alignment + ' !important;';
@@ -64,9 +64,9 @@
         }
 
         if ($('#custom_page_style').length > 0) {
-            $('#custom_page_style').html(css);
+            $('#custom_page_style').text(css);
         } else {
-            $('head').append('<style id="custom_page_style">' + css + '</style>');
+            $('<style id="custom_page_style">').text(css).appendTo('head');
         }
         $(window).trigger('resize');
     }

@@ -57,8 +57,8 @@ if( $title === get_the_title() ){
                     foreach ( $tags as $tag ){
                         $tag_link = get_tag_link( $tag->term_id ) ;
                         $html .= $note;
-                        $html .= '<span><a href="'. esc_url( $tag_link ).'" title="'.$tag->name.' Tag" class="'. esc_attr( $tag->slug) .'">';
-                        $html .= $tag->name.'</a></span>';
+                        $html .= '<span><a href="'. esc_url( $tag_link ).'" title="'. esc_attr( $tag->name ) .' Tag" class="'. esc_attr( $tag->slug) .'">';
+                        $html .= esc_html( $tag->name ).'</a></span>';
                         $note = ', ';
                     }
                     $html .= '</span></span>';

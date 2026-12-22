@@ -172,9 +172,9 @@
         }
 
         if( $('#custom_blog_style').length > 0 ){
-            $('#custom_blog_style').html(css);
+            $('#custom_blog_style').text(css);
         }else{
-            $('head').append('<style id="custom_blog_style">'+css+'</style>');
+            $('<style id="custom_blog_style">').text(css).appendTo('head');
         }
         $(window).trigger('resize');
     }
@@ -343,7 +343,7 @@
     });
     wp.customize('responsi_blog_morelink_text',function( value ) {
         value.bind(function(to) {
-            $( '.ctrl' ).html(to);
+            $( '.ctrl' ).text(new DOMParser().parseFromString(to, 'text/html').body.textContent);
             $(window).trigger('resize');
         });
     });
