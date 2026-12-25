@@ -69,7 +69,7 @@ Github is the place to discuss new features and possible changes to Responsi Fra
 
 ==  Changelog ==
 
-= 8.8.5 - 2026/12/24 =
+= 8.8.5 - 2026/12/25 =
 * This maintenance release has a security fix for Customizer values
 * Security - Customizer values posted in a request are used only inside the Customizer preview
 
