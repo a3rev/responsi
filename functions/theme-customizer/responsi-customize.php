@@ -32,6 +32,8 @@ final class Customizer {
 
 	protected $controls = array();
 
+	protected static $registered_controls = array();
+
 	public function __construct() {
 
 		add_action( 'init',  									array( $this, 'responsi_customize_stop_heartbeat'), 1 );
@@ -77,7 +79,13 @@ final class Customizer {
 		}
 
 		$this->controls[ $control->id ] = $control;
+		self::$registered_controls[ $control->id ] = $control;
 		return $control;
+	}
+
+	// The theme keeps its controls here, not in the Customizer manager, so its sanitize callbacks look them up here.
+	public static function get_registered_control( $id ) {
+		return isset( self::$registered_controls[ $id ] ) ? self::$registered_controls[ $id ] : null;
 	}
 
 	public function responsi_customize_register() {
