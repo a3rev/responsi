@@ -1,5 +1,10 @@
 *** Responsi Framework Changelog ***
 
+= 8.8.6 - 2026/12/28 =
+* This maintenance release has fixes for dropdown, radio and switch settings in the Customizer
+* Fix - A scheduled Customizer change to a dropdown, radio or switch setting was not saved
+* Tweak - Dropdown, radio and switch settings in the Customizer now accept only the values their control offers
+
 = 8.8.5 - 2026/12/25 =
 * This maintenance release has a security fix for Customizer values
 * Security - Customizer values posted in a request are used only inside the Customizer preview

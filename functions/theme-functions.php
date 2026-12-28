@@ -2612,43 +2612,46 @@ if ( ! function_exists( 'responsi_sanitize_typography' ) ) {
     }
 }
 
-if ( ! function_exists( 'responsi_sanitize_choices' ) ) {
-    function responsi_sanitize_choices( $value, $setting ) {
-        
-        $choices = isset ( $setting->manager->get_control( $setting->id )->choices ) ? $setting->manager->get_control( $setting->id )->choices : array() ;
+// Returns the value if the setting's control offers it, otherwise null. A setting with no control gets sanitize_text_field().
+if ( ! function_exists( '_responsi_sanitize_control_value' ) ) {
+    function _responsi_sanitize_control_value( $value, $setting ) {
 
-        if( !is_array( $choices) ){
-            return sanitize_text_field( $setting->default );
+        $control = $setting->manager->get_control( $setting->id );
+        if ( ! $control ) {
+            $control = \A3Rev\Responsi\Customizer::get_registered_control( $setting->id );
+        }
+        if ( ! $control ) {
+            return sanitize_text_field( $value );
         }
 
-        $value = sanitize_key( $value );
+        $choices = is_array( $control->choices ) ? $control->choices : array();
 
-        return ( array_key_exists( $value, $choices ) ? sanitize_text_field( $value ) : sanitize_text_field( $setting->default ) );
+        if ( isset( $choices['checked_value'] ) || isset( $choices['unchecked_value'] ) || in_array( $control->type, array( 'icheckbox', 'iswitcher' ), true ) ) {
+            $values = array(
+                isset( $choices['checked_value'] ) ? $choices['checked_value'] : 'true',
+                isset( $choices['unchecked_value'] ) ? $choices['unchecked_value'] : 'false',
+            );
+        } else {
+            $values = array_keys( $choices );
+        }
+
+        if ( is_scalar( $value ) && ! is_bool( $value ) && in_array( (string) $value, array_map( 'strval', $values ), true ) ) {
+            return (string) $value;
+        }
+
+        return null;
+    }
+}
+
+if ( ! function_exists( 'responsi_sanitize_choices' ) ) {
+    function responsi_sanitize_choices( $value, $setting ) {
+        return _responsi_sanitize_control_value( $value, $setting );
     }
 }
 
 if ( ! function_exists( 'responsi_sanitize_checkboxs' ) ) {
     function responsi_sanitize_checkboxs( $value, $setting ) {
-
-        $default_choices = array( 
-            'checked_value'     => 'true', 
-            'unchecked_value'   => 'false', 
-            'checked_label'     => __( 'ON', 'responsi' ), 
-            'unchecked_label'   => __( 'OFF', 'responsi' ),
-            'container_width'   => 80
-        );
-
-        $choices = isset ( $setting->manager->get_control( $setting->id )->choices ) ? $setting->manager->get_control( $setting->id )->choices : array() ;
-
-        if( !is_array( $choices ) ){
-            $choices = $default_choices;
-        }else{
-            $choices = array_merge( $default_choices, $choices );
-        }
-
-        $value = sanitize_key( $value );
-
-        return ( in_array( $value, $choices ) ? sanitize_text_field( $value ) : sanitize_text_field( $setting->default ) );
+        return _responsi_sanitize_control_value( $value, $setting );
     }
 }
 
