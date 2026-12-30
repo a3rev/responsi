@@ -4,7 +4,7 @@
 /* ResponsiFramework */
 /*-----------------------------------------------------------------------------------*/
 
-define( 'RESPONSI_FRAMEWORK_VERSION', '8.8.6' );
+define( 'RESPONSI_FRAMEWORK_VERSION', '8.8.7' );
 
 // Customizer values posted in a request are used only inside the Customizer preview.
 if ( isset( $_POST['customized'] ) && ! ( is_customize_preview() && current_user_can( 'customize' ) ) ) {

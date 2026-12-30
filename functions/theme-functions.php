@@ -933,9 +933,7 @@ if ( !function_exists( 'responsi_build_additional' ) ) {
         
         if( isset( $responsi_options['responsi_footer_below']) && 'true' === $responsi_options['responsi_footer_below'] ){
             $output     .= '<div id="additional-animation" class="additional-animation clearfix'.$additional_class.'"'.$additional_data . $additional_style.'>';
-            $allowed     = wp_kses_allowed_html( 'post' );
-            $allowed['div']['a3-slider'] = true;
-            $output     .= sprintf('%1$s%3$s%2$s', $atts['before'], $atts['after'], wp_kses( do_shortcode(apply_filters( 'a3_lazy_load_html', wpautop(responsi_autoembed_media($responsi_options['responsi_footer_below_text'])))), $allowed ) );
+            $output     .= sprintf('%1$s%3$s%2$s', $atts['before'], $atts['after'], do_shortcode( wp_kses_post( apply_filters( 'a3_lazy_load_html', wpautop(responsi_autoembed_media($responsi_options['responsi_footer_below_text'])) ) ) ) );
             $output     .= '</div>';
         }
         return apply_filters( 'responsi_build_additional', $output, $atts );

@@ -2,7 +2,7 @@
 Contributors: a3rev, a3rev Software
 Requires at least: WordPress 4.5
 Tested up to: WordPress 7.2
-Version: 8.8.6
+Version: 8.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: black, blue, gray, pink, purple, white, yellow, dark, light, , one-column, two-columns, three-columns, four-columns, five-columns, six-columns, left-sidebar, fixed-layout, responsive-layout, wordpress-customizer, custom-background, custom-colors, custom-header, custom-menu, editor-style, featured-images, microformats, post-formats, sticky-post, threaded-comments, translation-ready
@@ -68,6 +68,10 @@ a3rev.com Responsi Premium Pack customers can get support at the [a3rev support 
 Github is the place to discuss new features and possible changes to Responsi Framework codebase. Please create an issue to discuss any code related queries. If you'd like to contribute please create a pull request to the latest release branch. Please remember, Github is for bug reports and contributions, not support
 
 ==  Changelog ==
+
+= 8.8.7 - 2026/12/30 =
+* This maintenance release has a fix for shortcodes in the Customizer Footer Content text
+* Fix - A shortcode placed in the Customizer > Footer > Footer Content text now shows its full output, for example a slider
 
 = 8.8.6 - 2026/12/28 =
 * This maintenance release has fixes for dropdown, radio and switch settings in the Customizer
