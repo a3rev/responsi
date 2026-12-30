@@ -69,7 +69,7 @@ Github is the place to discuss new features and possible changes to Responsi Fra
 
 ==  Changelog ==
 
-= 8.8.7 - 2026/12/29 =
+= 8.8.7 - 2026/12/30 =
 * This maintenance release has a fix for shortcodes in the Customizer Footer Content text
 * Fix - A shortcode placed in the Customizer > Footer > Footer Content text now shows its full output, for example a slider
 
